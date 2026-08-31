@@ -1,0 +1,93 @@
+base:
+  project_name: "MLOps Project"
+  version: "1.0"
+  random_state: 42
+
+data_ingestion:
+  source_url: ""
+  local_data_file: "data/raw/dataset.csv"
+  unzip_dir: "data/raw"
+  processed_dir: "data/processed"
+
+data_validation:
+  expected_columns:
+    - "feature_1"
+    - "feature_2"
+    - "feature_3"
+    - "target"
+  target_column: "target"
+  validation_required: true
+
+data_preprocessing:
+  test_size: 0.20
+  validation_size: 0.10
+  random_state: 42
+  handle_missing_values: true
+  missing_value_strategy: "median"
+  scaling: true
+  scaling_method: "standard"
+  encoding: true
+  encoding_method: "onehot"
+
+feature_engineering:
+  enabled: true
+  remove_duplicates: true
+  create_features: true
+  feature_selection: true
+  max_features: 20
+
+model_training:
+  model_name: "RandomForestClassifier"
+  n_estimators: 100
+  max_depth: 10
+  min_samples_split: 2
+  min_samples_leaf: 1
+  random_state: 42
+  n_jobs: -1
+
+model_evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+  primary_metric: "f1_score"
+  minimum_score: 0.80
+
+model:
+  model_dir: "artifacts/models"
+  model_file: "model.pkl"
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  log_file: "mlops.log"
+
+experiment_tracking:
+  enabled: true
+  experiment_name: "ML_Experiment"
+  run_name: "RandomForest_Run"
+
+mlflow:
+  enabled: true
+  experiment_name: "MLOps_Project"
+  tracking_uri: "http://127.0.0.1:5000"
+
+deployment:
+  host: "0.0.0.0"
+  port: 8000
+
+api:
+  endpoint: "/predict"
+  method: "POST"
+
+docker:
+  image_name: "mlops-project"
+  container_name: "mlops-container"
+  port: 8000
+
+monitoring:
+  enabled: true
+  check_data_drift: true
+  check_model_drift: true
+  drift_threshold: 0.05
